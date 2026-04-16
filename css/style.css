@@ -42,7 +42,9 @@ header h1 {
 }
 
 nav {
-    background-color: var(--white);
+    background-color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     display: flex;
     justify-content: center;
     gap: 1.5rem;
@@ -192,7 +194,20 @@ footer {
 }
 
 @media (max-width: 768px) {
-    nav { flex-direction: column; align-items: stretch; gap: 0.5rem; }
+    nav { 
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding: 0.8rem;
+    }
+    
+    nav a {
+        padding: 0.5rem 0.8rem;
+        font-size: 0.8rem;
+        background: rgba(255,255,255,0.5);
+        border: 1px solid var(--border-color);
+    }
+
     header h1 { font-size: 1.8rem; }
     section, dl, form { padding: 1.5rem; }
     button { width: 100%; }
@@ -213,7 +228,6 @@ footer {
         padding: 15px;
         box-shadow: 0 10px 20px rgba(0,0,0,0.05);
         border: 1px solid var(--border-color);
-        position: relative;
     }
 
     .table-wrapper tr:nth-child(odd) { border-right: 8px solid #3b82f6; }
